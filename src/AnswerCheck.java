@@ -1,9 +1,21 @@
 public class AnswerCheck {
 
-    public boolean checkAnswer(String correctAnswer, String userAnswer) {
-        correctAnswer = correctAnswer.replace(" ", "");
+    public boolean checkAnswer(String[] correctAnswers, String userAnswer) {
+
+        if (userAnswer.trim().isEmpty()) {
+            throw new IllegalArgumentException("Bitte gib eine Antwort ein!");
+        }
+
         userAnswer = userAnswer.replace(" ", "");
 
-        return correctAnswer.equalsIgnoreCase(userAnswer);
+        for (String answer : correctAnswers) {
+            answer = answer.replace(" ", "");
+
+            if (answer.equalsIgnoreCase(userAnswer)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
